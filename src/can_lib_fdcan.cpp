@@ -206,6 +206,9 @@ bool CanBus::Transmit(const PSR::CAN::Frame& frame) const
 			ErrorMessage::SetMessage("CanBus: Timeout waiting for free TX FIFO");
 			return false;
 		}
+		else{
+			HAL_FDCAN_AbortTxRequest(this->_interface, 0xFFFFFFFF); // abort all
+		}
 	}
 
 	txHeader.Identifier          = frame.Id & (frame.IsExtended ? CanBus::EXT_ID_MASK : CanBus::STD_ID_MASK);
